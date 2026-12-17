@@ -16,7 +16,7 @@ function handleSubmit(event) {
 
   if (!data.name || !data.contact) {
     status.textContent = "กรุณากรอกชื่อและช่องทางติดต่อกลับ";
-    status.style.color = "#b3261e";
+    status.style.color = "#FF8F70";
     return false;
   }
 
@@ -25,7 +25,7 @@ function handleSubmit(event) {
 
   form.reset();
   status.textContent = "ส่งคำขอเรียบร้อย ทีมงานจะติดต่อกลับภายใน 24 ชั่วโมง";
-  status.style.color = "#1F5C57";
+  status.style.color = "#37D8B8";
   return false;
 }
 
