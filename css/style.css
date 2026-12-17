@@ -171,12 +171,14 @@ body { padding-top: 112px; }
   gap: 8px;
   padding: 15px 28px;
   border-radius: var(--radius-pill);
+  font-family: 'Sarabun', var(--font-text);
   font-size: 15px;
   font-weight: 600;
   border: 1px solid transparent;
   cursor: pointer;
   transition: transform .25s var(--ease), opacity .25s var(--ease), background .25s var(--ease);
 }
+.btn:disabled { opacity: .7; cursor: default; }
 .btn:hover { transform: translateY(-2px); }
 .btn-primary { background: var(--amber); color: var(--amber-ink); box-shadow: 0 10px 30px -10px rgba(245,185,74,0.55); }
 .btn-primary:hover { opacity: .92; }
@@ -326,7 +328,7 @@ body { padding-top: 112px; }
 
 /* ---------- Forms ---------- */
 label { font-size: 14px; font-weight: 500; color: var(--ink); display: block; margin-bottom: 7px; }
-input, textarea {
+input, textarea, select {
   width: 100%;
   font-family: var(--font-text);
   font-size: 15px;
@@ -337,7 +339,9 @@ input, textarea {
   color: var(--ink);
 }
 input::placeholder, textarea::placeholder { color: var(--ink-faint); }
-input:focus, textarea:focus { outline: 2px solid var(--amber); outline-offset: 1px; background: rgba(255,255,255,0.07); }
+input:focus, textarea:focus, select:focus { outline: 2px solid var(--amber); outline-offset: 1px; background: rgba(255,255,255,0.07); }
+select { cursor: pointer; }
+select option { background: #121412; color: var(--ink); }
 
 /* ---------- Scroll reveal (GSAP targets) ----------
    Visible by default: js/animations.js applies the hidden starting state

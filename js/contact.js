@@ -50,9 +50,12 @@ function handleSubmit(event) {
   }
 
   const submitBtn = form.querySelector('button[type="submit"]');
-  if (submitBtn) submitBtn.disabled = true;
-  status.textContent = "กำลังส่งคำขอ...";
-  status.style.color = "var(--ink-muted)";
+  const originalBtnText = submitBtn ? submitBtn.textContent : "";
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "กำลังส่งคำขอ...";
+  }
+  status.textContent = "";
 
   const formData = new FormData(form);
 
@@ -67,18 +70,15 @@ function handleSubmit(event) {
     })
     .then(() => {
       form.reset();
-      status.textContent = "";
+      if (submitBtn) submitBtn.textContent = originalBtnText;
+      if (submitBtn) submitBtn.disabled = false;
       showThankYouModal();
     })
     .catch(() => {
       // fetch ใช้ไม่ได้ (เช่น เปิดไฟล์ในเครื่องแบบ file:// หรือเครือข่ายมีปัญหา)
       // fallback: ส่งแบบฟอร์ม HTML ปกติแทน (จะพาออกจากหน้านี้ไปหน้ายืนยันของ FormSubmit)
-      status.textContent = "กำลังส่งคำขอ...";
-      status.style.color = "var(--ink-muted)";
+      // ปุ่มคงข้อความ "กำลังส่งคำขอ..." ไว้ตลอด เพราะหน้าเว็บกำลังจะเปลี่ยนไปอยู่แล้ว
       form.submit();
-    })
-    .finally(() => {
-      if (submitBtn) submitBtn.disabled = false;
     });
 
   return false;
