@@ -40,10 +40,11 @@
   <!--
     action ด้านล่างนี้เป็น URL ของ Google Apps Script Web App ที่ทำหน้าที่
     บันทึกคำขอลง Google Sheet และส่งอีเมลแจ้งเตือนไปที่ nuttiw.suphalerk@gmail.com
-    ดูวิธี deploy ได้ที่ google-apps-script/Code.gs — ต้องแทนที่ URL นี้ด้วย
-    "Web app URL" ของคุณเองหลัง deploy เสร็จ (ตอนนี้เป็นค่าตัวอย่าง ยังใช้งานจริงไม่ได้)
+    ดูโค้ด/วิธี deploy ได้ที่ google-apps-script/Code.gs
+    ถ้าต้อง deploy ใหม่ (เวอร์ชันใหม่) ให้แทนที่ URL นี้ด้วยอันใหม่ทั้ง 2 จุด
+    (ที่นี่ และตัวแปร APPS_SCRIPT_URL ใน js/contact.js)
   -->
-  <form id="demo-form" class="glass" data-reveal action="https://script.google.com/macros/s/REPLACE_WITH_YOUR_DEPLOYMENT_ID/exec" method="POST" style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:18px;padding:36px">
+  <form id="demo-form" class="glass" data-reveal action="https://script.google.com/macros/s/AKfycbxFyG7yVr1SS1vTziCyHIeogqRZ_LkOMRzeG6KfLK2-fYCRRsvskmBHJbkGt8J8vhw/exec" method="POST" style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:18px;padding:36px">
     <div>
       <label for="name">ชื่อผู้ติดต่อ</label>
       <input id="name" name="name" type="text" placeholder="ชื่อ-นามสกุล" required>

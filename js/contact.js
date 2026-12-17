@@ -16,7 +16,7 @@
 // contact.html) ด้วย Web app URL ของคุณเองหลัง deploy เสร็จ — ดูขั้นตอนทั้งหมด
 // ที่คอมเมนต์ด้านบนของไฟล์ google-apps-script/Code.gs
 
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/REPLACE_WITH_YOUR_DEPLOYMENT_ID/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxFyG7yVr1SS1vTziCyHIeogqRZ_LkOMRzeG6KfLK2-fYCRRsvskmBHJbkGt8J8vhw/exec";
 
 function showThankYouModal() {
   const modal = document.getElementById("thank-you-modal");
