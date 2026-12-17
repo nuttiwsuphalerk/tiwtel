@@ -184,6 +184,26 @@ body { padding-top: 112px; }
 .btn-outline:hover { border-color: var(--ink-muted); }
 .btn-ghost { background: transparent; color: var(--ink); border-color: var(--glass-border); }
 
+/* ---------- LINE button (official brand green, opens LINE add-friend) ---------- */
+.btn-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  background: #06C755;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: 0 8px 24px -10px rgba(6,199,85,0.6);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease), opacity .25s var(--ease);
+}
+.btn-line:hover { transform: translateY(-2px); opacity: .92; }
+.btn-line svg { width: 18px; height: 18px; flex-shrink: 0; }
+.btn-line.btn-line-sm { padding: 8px 16px; font-size: 13px; }
+
 /* ---------- Grids & glass cards ---------- */
 .grid { display: grid; gap: 22px; }
 .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }

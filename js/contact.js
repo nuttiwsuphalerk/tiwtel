@@ -1,6 +1,11 @@
 // Tiwtel — Contact form
-// หมายเหตุ: ฟอร์มนี้ยังไม่เชื่อมต่อระบบส่งข้อมูลจริง (backend/CRM/LINE)
-// ให้เชื่อมกับ endpoint จริงของคุณแทนฟังก์ชัน handleSubmit ด้านล่าง
+// หมายเหตุ: เว็บไซต์นี้เป็น static site ไม่มีเซิร์ฟเวอร์ backend ของตัวเอง
+// ฟอร์มนี้จึงส่งคำขอด้วยการเปิดโปรแกรม/เว็บอีเมลของผู้ใช้ (mailto:) พร้อมข้อมูลกรอกล่วงหน้า
+// โดยส่งหาอีเมลจริงที่ nuttiw.suphalerk@gmail.com ผู้ใช้แค่กดส่งในโปรแกรมอีเมลของตัวเองอีกที
+// ถ้าต้องการให้ส่งอัตโนมัติแบบไม่ต้องเปิดโปรแกรมอีเมล ต้องต่อกับ backend จริง
+// (เช่น Google Sheets Apps Script, Formspree, หรือ CRM ของคุณ) แทนฟังก์ชันนี้
+
+const DEMO_REQUEST_EMAIL = "nuttiw.suphalerk@gmail.com";
 
 function handleSubmit(event) {
   event.preventDefault();
@@ -20,12 +25,20 @@ function handleSubmit(event) {
     return false;
   }
 
-  // TODO: ส่ง data ไปยัง endpoint จริง (เช่น Google Sheets Apps Script, LINE Notify, หรือ CRM ของคุณ)
-  console.log("Demo request:", data);
+  const subject = `ขอดูเดโม Tiwtel — ${data.business || data.name}`;
+  const bodyLines = [
+    `ชื่อผู้ติดต่อ: ${data.name}`,
+    `ชื่อที่พัก/ธุรกิจ: ${data.business || "-"}`,
+    `เบอร์โทร/LINE ID: ${data.contact}`,
+    `รายละเอียดเพิ่มเติม: ${data.message || "-"}`
+  ];
+  const mailto = `mailto:${DEMO_REQUEST_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+
+  status.textContent = "กำลังเปิดโปรแกรมอีเมลของคุณ พร้อมข้อมูลที่กรอกไว้ — กด “ส่ง” อีกครั้งในอีเมลเพื่อยืนยันคำขอ";
+  status.style.color = "#37D8B8";
+  window.location.href = mailto;
 
   form.reset();
-  status.textContent = "ส่งคำขอเรียบร้อย ทีมงานจะติดต่อกลับภายใน 24 ชั่วโมง";
-  status.style.color = "#37D8B8";
   return false;
 }
 
