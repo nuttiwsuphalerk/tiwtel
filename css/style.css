@@ -313,7 +313,7 @@ body { padding-top: 112px; }
 .site-footer { padding: 90px 0 36px; }
 .footer-grid { display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; }
 .footer-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.footer-col > img { filter: brightness(0) invert(1); }
+.footer-col > img { filter: brightness(0) invert(1); width: 140px; max-width: 100%; height: auto; }
 .footer-col .footer-heading { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--amber); }
 .footer-col a, .footer-col span { font-size: 14px; color: var(--ink-muted); }
 .footer-bottom {
