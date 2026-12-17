@@ -203,8 +203,6 @@ body { padding-top: 112px; }
 .btn-line:hover { transform: translateY(-2px); opacity: .92; }
 .btn-line svg { width: 18px; height: 18px; flex-shrink: 0; }
 .btn-line.btn-line-sm { padding: 8px 16px; font-size: 13px; }
-.footer-col .btn-line { background: #fff; color: #06C755; box-shadow: none; }
-.footer-col .btn-line:hover { opacity: .85; }
 
 /* ---------- Grids & glass cards ---------- */
 .grid { display: grid; gap: 22px; }
@@ -346,6 +344,60 @@ input:focus, textarea:focus { outline: 2px solid var(--amber); outline-offset: 1
    with gsap.set() only once GSAP has actually loaded, then animates it in.
    If the GSAP CDN fails for any reason, content simply stays visible and static. */
 .word { display: inline-block; }
+
+/* ---------- Thank-you modal ---------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(5,6,6,0.72);
+  backdrop-filter: blur(6px);
+  animation: modalFade .25s var(--ease);
+}
+.modal-overlay[hidden] { display: none; }
+.modal-box {
+  position: relative;
+  max-width: 420px;
+  width: 100%;
+  padding: 44px 36px 36px;
+  border-radius: var(--radius-lg);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: modalPop .3s var(--ease);
+}
+.modal-box h3 { font-size: 22px; margin: 0; }
+.modal-box p { color: var(--ink-muted); font-size: 15px; line-height: 24px; margin: 0 0 8px; }
+.modal-icon {
+  width: 56px; height: 56px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: rgba(55,216,184,0.16);
+  color: var(--teal);
+  font-size: 26px;
+  border: 1px solid rgba(55,216,184,0.4);
+}
+.modal-close {
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+}
+.modal-close:hover { background: var(--glass-strong); }
+@keyframes modalFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modalPop { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
 @media (max-width: 760px) {
   body { padding-top: 96px; }
