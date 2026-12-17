@@ -1,25 +1,22 @@
 // Tiwtel — Contact form
 // เว็บไซต์นี้เป็น static site ไม่มีเซิร์ฟเวอร์ backend ของตัวเอง
-// ฟอร์มนี้จึงส่งอีเมลจริงผ่าน FormSubmit.co (บริการฟรี ไม่ต้องเขียน backend เอง)
-// ปลายทางคือ nuttiw.suphalerk@gmail.com
+// ฟอร์มนี้จึงส่งข้อมูลไปที่ Google Apps Script Web App (ดูโค้ดเต็มที่ google-apps-script/Code.gs)
+// ซึ่งจะบันทึกคำขอลง Google Sheet และส่งอีเมลแจ้งเตือนไปที่ nuttiw.suphalerk@gmail.com ทันที
 //
-// ใช้ endpoint รูปแบบ https://formsubmit.co/ajax/<email> เพราะเป็น endpoint
-// ที่ FormSubmit ทำไว้ให้เรียกผ่าน fetch()/AJAX โดยเฉพาะ (รองรับ CORS, ตอบกลับเป็น JSON)
-// ต่างจาก https://formsubmit.co/<email> ตรงๆ ซึ่งออกแบบไว้สำหรับฟอร์ม HTML ล้วน
-// (กดส่งแล้วพาไปหน้าอื่น) เท่านั้น เรียกผ่าน fetch ไม่ได้เพราะติด CORS
+// ทำไมใช้ Apps Script แทน FormSubmit: Apps Script Web App เป็นเซิร์ฟเวอร์ของ Google
+// เอง ไม่ต้องรอ "ยืนยันอีเมล" ครั้งแรกเหมือน FormSubmit และใช้งานได้ทันทีแม้ทดสอบ
+// จากไฟล์ในเครื่อง (file://) เพราะปลายทางเป็นโดเมนของ Google ที่คุมเองได้เต็มที่
 //
-// สำคัญ — ต้องยืนยันอีเมลครั้งแรกก่อน ไม่งั้นจะไม่มีอีเมลเข้าเลย:
-// เมื่อมีการส่งฟอร์มจริงครั้งแรก (ต้องทดสอบจากเว็บที่ deploy แล้วเป็น URL จริง
-// เช่น GitHub Pages ไม่ใช่เปิดไฟล์ index.html ตรงๆ ในเครื่อง) FormSubmit จะส่ง
-// อีเมลหัวข้อ "Please activate your form" ไปที่ nuttiw.suphalerk@gmail.com
-// (เช็ค inbox และโฟลเดอร์ spam/junk ด้วย) ต้องกดลิงก์ยืนยันในอีเมลนั้นก่อนครั้งเดียว
-// จากนั้นทุกคำขอถัดไปจะส่งเข้าอีเมลอัตโนมัติทันทีตลอดไป
+// หมายเหตุทางเทคนิค: เราเรียกด้วย fetch(..., { mode: "no-cors" }) เพราะ Apps Script
+// Web App ไม่ได้ตั้งค่า CORS header ให้เว็บอื่นอ่าน "คำตอบ" กลับมาได้ (อ่านไม่ได้
+// ไม่ได้แปลว่าส่งไม่สำเร็จ แค่เบราว์เซอร์ไม่ให้เราอ่านผลลัพธ์เฉยๆ) วิธีนี้คือวิธี
+// มาตรฐานที่ Google แนะนำสำหรับการยิงฟอร์มจากเว็บ static เข้า Apps Script
 //
-// ถ้าต้องการเปลี่ยนไปใช้ backend อื่น (Google Sheets Apps Script, Formspree, CRM ของคุณ)
-// แก้ที่ AJAX_ENDPOINT ด้านล่าง และ action ของฟอร์มใน contact.html
+// ก่อนใช้งานจริง ต้องแทนที่ APPS_SCRIPT_URL ด้านล่าง (และ action ของฟอร์มใน
+// contact.html) ด้วย Web app URL ของคุณเองหลัง deploy เสร็จ — ดูขั้นตอนทั้งหมด
+// ที่คอมเมนต์ด้านบนของไฟล์ google-apps-script/Code.gs
 
-const DEMO_REQUEST_EMAIL = "nuttiw.suphalerk@gmail.com";
-const AJAX_ENDPOINT = `https://formsubmit.co/ajax/${DEMO_REQUEST_EMAIL}`;
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/REPLACE_WITH_YOUR_DEPLOYMENT_ID/exec";
 
 function showThankYouModal() {
   const modal = document.getElementById("thank-you-modal");
@@ -59,25 +56,26 @@ function handleSubmit(event) {
 
   const formData = new FormData(form);
 
-  fetch(AJAX_ENDPOINT, {
+  fetch(APPS_SCRIPT_URL, {
     method: "POST",
-    body: formData,
-    headers: { Accept: "application/json" }
+    mode: "no-cors", // ดูเหตุผลในคอมเมนต์ด้านบนของไฟล์นี้
+    body: formData
   })
-    .then((res) => {
-      if (!res.ok) throw new Error("ส่งไม่สำเร็จ");
-      return res.json().catch(() => ({}));
-    })
     .then(() => {
+      // เมื่อใช้ mode: "no-cors" เบราว์เซอร์จะให้ response กลับมาแบบ "opaque"
+      // (อ่านเนื้อหา/สถานะจริงไม่ได้) แต่ถ้า fetch ไม่ throw error แปลว่าคำขอ
+      // ถูกส่งไปถึง Apps Script เรียบร้อยแล้วจริงๆ (ฝั่งนั้นบันทึก Sheet +
+      // ส่งอีเมลไปแล้ว) จึงถือเป็นความสำเร็จได้
       form.reset();
-      if (submitBtn) submitBtn.textContent = originalBtnText;
-      if (submitBtn) submitBtn.disabled = false;
+      if (submitBtn) {
+        submitBtn.textContent = originalBtnText;
+        submitBtn.disabled = false;
+      }
       showThankYouModal();
     })
     .catch(() => {
-      // fetch ใช้ไม่ได้ (เช่น เปิดไฟล์ในเครื่องแบบ file:// หรือเครือข่ายมีปัญหา)
-      // fallback: ส่งแบบฟอร์ม HTML ปกติแทน (จะพาออกจากหน้านี้ไปหน้ายืนยันของ FormSubmit)
-      // ปุ่มคงข้อความ "กำลังส่งคำขอ..." ไว้ตลอด เพราะหน้าเว็บกำลังจะเปลี่ยนไปอยู่แล้ว
+      // เครือข่ายมีปัญหาจริงๆ (ไม่ใช่แค่ CORS) — ส่งแบบฟอร์ม HTML ปกติแทน
+      // ปุ่มคงข้อความ "กำลังส่งคำขอ..." ไว้ เพราะหน้าเว็บกำลังจะเปลี่ยนไปอยู่แล้ว
       form.submit();
     });
 

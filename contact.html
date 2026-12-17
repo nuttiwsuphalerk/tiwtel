@@ -37,10 +37,13 @@
 
 <section class="container" style="padding-bottom:64px;display:flex;flex-wrap:wrap;gap:32px">
 
-  <form id="demo-form" class="glass" data-reveal action="https://formsubmit.co/nuttiw.suphalerk@gmail.com" method="POST" style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:18px;padding:36px">
-    <input type="hidden" name="_subject" value="คำขอเดโม Tiwtel ใหม่">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="false">
+  <!--
+    action ด้านล่างนี้เป็น URL ของ Google Apps Script Web App ที่ทำหน้าที่
+    บันทึกคำขอลง Google Sheet และส่งอีเมลแจ้งเตือนไปที่ nuttiw.suphalerk@gmail.com
+    ดูวิธี deploy ได้ที่ google-apps-script/Code.gs — ต้องแทนที่ URL นี้ด้วย
+    "Web app URL" ของคุณเองหลัง deploy เสร็จ (ตอนนี้เป็นค่าตัวอย่าง ยังใช้งานจริงไม่ได้)
+  -->
+  <form id="demo-form" class="glass" data-reveal action="https://script.google.com/macros/s/REPLACE_WITH_YOUR_DEPLOYMENT_ID/exec" method="POST" style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:18px;padding:36px">
     <div>
       <label for="name">ชื่อผู้ติดต่อ</label>
       <input id="name" name="name" type="text" placeholder="ชื่อ-นามสกุล" required>
