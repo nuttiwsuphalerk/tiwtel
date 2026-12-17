@@ -144,7 +144,7 @@ main, .page { position: relative; z-index: 2; }
   transition: background .3s var(--ease), border-color .3s var(--ease);
 }
 @media (min-width: 1240px) { .nav-wrap { left: 20px; right: 20px; } }
-.nav-wrap .logo img { height: 34px; width: auto; display: block; }
+.nav-wrap .logo img { height: 34px; width: auto; display: block; filter: brightness(0) invert(1); }
 .nav-links { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
 .nav-links a { font-size: 14px; font-weight: 500; color: var(--ink-muted); white-space: nowrap; }
 .nav-links a.active { color: var(--ink); }
@@ -293,6 +293,7 @@ body { padding-top: 112px; }
 .site-footer { padding: 90px 0 36px; }
 .footer-grid { display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; }
 .footer-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.footer-col > img { filter: brightness(0) invert(1); }
 .footer-col .footer-heading { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--amber); }
 .footer-col a, .footer-col span { font-size: 14px; color: var(--ink-muted); }
 .footer-bottom {
@@ -318,9 +319,11 @@ input, textarea {
 input::placeholder, textarea::placeholder { color: var(--ink-faint); }
 input:focus, textarea:focus { outline: 2px solid var(--amber); outline-offset: 1px; background: rgba(255,255,255,0.07); }
 
-/* ---------- Scroll reveal (GSAP targets) ---------- */
-[data-reveal] { opacity: 0; transform: translateY(26px); }
-.word { display: inline-block; opacity: 0; filter: blur(8px); transform: translateY(14px); }
+/* ---------- Scroll reveal (GSAP targets) ----------
+   Visible by default: js/animations.js applies the hidden starting state
+   with gsap.set() only once GSAP has actually loaded, then animates it in.
+   If the GSAP CDN fails for any reason, content simply stays visible and static. */
+.word { display: inline-block; }
 
 @media (max-width: 760px) {
   body { padding-top: 96px; }
