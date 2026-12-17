@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ติดต่อ / ขอดูเดโม — Tiwtel</title>
+<meta name="description" content="ติดต่อ Tiwtel เพื่อขอดูเดโมเว็บไซต์สำหรับธุรกิจที่พักของคุณ">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="container site-header">
+  <a class="logo" href="index.html" aria-label="Tiwtel หน้าแรก"><img src="assets/tiwtel-logo.png" alt="Tiwtel"></a>
+  <nav class="nav">
+    <a href="index.html">หน้าแรก</a>
+    <a href="features.html">จุดเด่น</a>
+    <a href="property-types.html">ประเภทที่พัก</a>
+    <a href="showcase.html">ผลงานลูกค้า</a>
+    <a href="pricing.html">แพ็กเกจราคา</a>
+    <a href="contact.html" class="nav-cta active">ขอดูเดโม</a>
+  </nav>
+</header>
+
+<section class="container section-tight" style="max-width:720px;text-align:center;display:flex;flex-direction:column;gap:16px;align-items:center">
+  <h1 style="font-size:38px">พร้อมเริ่มต้นหรือยัง</h1>
+  <p style="font-size:16px;color:var(--ink-muted);max-width:560px">ทิ้งรายละเอียดไว้ ทีมงาน Tiwtel จะติดต่อกลับเพื่อนัดชมเดโมเว็บไซต์ของที่พักคุณ ไม่มีค่าใช้จ่าย</p>
+</section>
+
+<section class="container" style="padding-bottom:64px;display:flex;flex-wrap:wrap;gap:48px">
+
+  <form id="demo-form" style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:18px;background:var(--surface-200);padding:32px;border-radius:20px">
+    <div>
+      <label for="name">ชื่อผู้ติดต่อ</label>
+      <input id="name" name="name" type="text" placeholder="ชื่อ-นามสกุล" required>
+    </div>
+    <div>
+      <label for="business">ชื่อที่พัก / ธุรกิจ</label>
+      <input id="business" name="business" type="text" placeholder="เช่น NAMA Hostel Chiang Mai">
+    </div>
+    <div>
+      <label for="contact">เบอร์โทร หรือ LINE ID</label>
+      <input id="contact" name="contact" type="text" placeholder="สำหรับติดต่อกลับ" required>
+    </div>
+    <div>
+      <label for="message">รายละเอียดเพิ่มเติม</label>
+      <textarea id="message" name="message" rows="4" placeholder="เช่น ประเภทที่พัก จำนวนห้อง/สาขา"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">ส่งคำขอเดโม</button>
+    <p id="form-status" role="status" style="font-size:14px;margin:0"></p>
+  </form>
+
+  <div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:24px">
+    <div class="card on-surface">
+      <h3>LINE Official Account</h3>
+      <p>แอดเพื่อน Tiwtel บน LINE เพื่อพูดคุยและรับการแจ้งเตือนระบบ</p>
+      <span style="font-size:14px;font-weight:600;color:var(--brand)">LINE: Tiwtel</span>
+    </div>
+    <div class="card on-surface">
+      <h3>อีเมล</h3>
+      <p>ส่งรายละเอียดธุรกิจของคุณมาที่อีเมลด้านล่าง</p>
+      <span style="font-size:14px;font-weight:600;color:var(--brand)">[ใส่อีเมลติดต่อ]</span>
+    </div>
+    <div class="card on-surface">
+      <h3>ขั้นตอนหลังส่งคำขอ</h3>
+      <p>ทีมงานจะติดต่อกลับภายใน 24 ชั่วโมง เพื่อนัดหมายเวลาชมเดโมที่สะดวก</p>
+    </div>
+  </div>
+
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-col" style="flex:2 1 280px">
+      <img src="assets/tiwtel-logo.png" alt="Tiwtel" style="height:56px;width:auto">
+      <p style="max-width:320px;color:var(--border)">ผู้ช่วยสร้างเว็บไซต์ที่พักของคุณ — แพลตฟอร์มเว็บไซต์พรีเมียมสำหรับธุรกิจที่พัก พร้อมระบบจองและจัดการหลังบ้านครบวงจร</p>
+    </div>
+    <div class="footer-col" style="flex:1 1 160px">
+      <span class="footer-heading">เมนู</span>
+      <a href="features.html">จุดเด่น</a>
+      <a href="property-types.html">ประเภทที่พัก</a>
+      <a href="showcase.html">ผลงานลูกค้า</a>
+      <a href="pricing.html">แพ็กเกจราคา</a>
+    </div>
+    <div class="footer-col" style="flex:1 1 220px">
+      <span class="footer-heading">ติดต่อเรา</span>
+      <span>LINE Official Account: Tiwtel</span>
+      <span>อีเมล: [ใส่อีเมลติดต่อ]</span>
+      <a href="contact.html" style="color:var(--accent);font-weight:600">ขอดูเดโมฟรี →</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">© 2026 Tiwtel สงวนลิขสิทธิ์ทุกประการ</div>
+</footer>
+
+<script src="js/contact.js"></script>
+</body>
+</html>
