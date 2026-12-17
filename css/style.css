@@ -108,8 +108,8 @@ img { max-width: 100%; display: block; }
 
 main, .page { position: relative; z-index: 2; }
 
-.section { padding: 100px 0; }
-.section-tight { padding: 160px 0 56px; }
+.section { padding-top: 100px; padding-bottom: 100px; }
+.section-tight { padding-top: 160px; padding-bottom: 56px; }
 
 /* ---------- Glass surfaces ---------- */
 .glass {
@@ -423,7 +423,8 @@ select option { background: #121412; color: var(--ink); }
 @media (max-width: 760px) {
   body { padding-top: 96px; }
   .container { padding: 0 20px; }
-  .nav-wrap { top: 14px; padding: 8px 10px 8px 16px; }
+  .nav-wrap { top: 14px; padding: 8px 10px 8px 16px; justify-content: flex-start; gap: 10px; }
+  .logo { margin-right: auto; }
   .nav-toggle { display: inline-flex; order: 2; }
   .nav-cta { order: 1; }
   .nav-links {
@@ -447,8 +448,13 @@ select option { background: #121412; color: var(--ink); }
   h1 { font-size: 32px; }
   h2 { font-size: 24px; }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-  .section { padding: 64px 0; }
-  .section-tight { padding: 128px 0 40px; }
+  .section { padding-top: 64px; padding-bottom: 64px; }
+  .section-tight { padding-top: 128px; padding-bottom: 40px; }
+
+  /* Lighter effects on mobile — heavy blur + stacked backdrop-filter were the main cause of jank */
+  .aurora span { filter: blur(44px); }
+  .aurora .a3, .aurora .a4 { display: none; }
+  .glass, .nav-wrap, .card, .pill { backdrop-filter: blur(10px) saturate(130%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
