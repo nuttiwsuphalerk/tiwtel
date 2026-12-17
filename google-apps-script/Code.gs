@@ -58,8 +58,19 @@ function appendToSheet(timestamp, name, business, propertyType, contact, message
       "รายละเอียดเพิ่มเติม"
     ]);
     sheet.setFrozenRows(1);
+    // คอลัมน์ "เบอร์โทร/LINE ID" (E) ตั้งเป็น Plain text ไว้ล่วงหน้าทั้งคอลัมน์
+    // กัน Google Sheets ตีความเบอร์โทรเป็นตัวเลขแล้วตัดเลข 0 นำหน้าทิ้ง
+    sheet.getRange("E2:E").setNumberFormat("@");
   }
-  sheet.appendRow([timestamp, name, business, propertyType, contact, message]);
+  // เขียนทุกคอลัมน์ยกเว้นเบอร์โทรก่อน เว้นช่องเบอร์โทรว่างไว้
+  sheet.appendRow([timestamp, name, business, propertyType, "", message]);
+
+  // ตั้งฟอร์แมตเป็น Plain text ก่อน แล้วค่อยใส่ค่าเบอร์โทร/LINE ID ทีหลัง
+  // (ถ้าใส่ค่าพร้อมกับ appendRow เลย Sheets จะตีความ "0900000000" เป็นเลข 900000000 ทันที)
+  var lastRow = sheet.getLastRow();
+  var contactCell = sheet.getRange(lastRow, 5);
+  contactCell.setNumberFormat("@");
+  contactCell.setValue(contact);
 }
 
 function sendNotificationEmail(name, business, propertyType, contact, message) {
