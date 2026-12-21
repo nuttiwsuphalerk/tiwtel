@@ -70,21 +70,19 @@
   </div>
   <div class="hero-visual" style="flex:1 1 420px" data-reveal>
     <div class="orb"></div>
-    <div class="booking-card">
-      <div class="bc-top">
-        <div class="bc-brand"><img src="assets/tiwtel-navbar.png" alt=""> Tiwtel</div>
-        <span class="bc-status">ยืนยันแล้ว</span>
+    <div class="hero-slider" id="hero-slider">
+      <div class="hs-frame">
+        <img src="assets/showcase/hero-bill.png" alt="ใบเสร็จรับมัดจำของ Tiwtel พร้อมสถานะชำระเงิน" class="hs-slide active">
+        <img src="assets/showcase/hero-line.png" alt="การแจ้งเตือนการจองทาง LINE ของ Tiwtel" class="hs-slide">
+        <img src="assets/showcase/hero-overview.png" alt="หน้า Overview สรุปภาพรวมธุรกิจของ Tiwtel" class="hs-slide">
+        <img src="assets/showcase/hero-report.png" alt="หน้า Report สรุปยอดจองและรายได้ของ Tiwtel" class="hs-slide">
       </div>
-      <div class="bc-room">Deluxe Garden Room</div>
-      <div class="bc-sub">NAMA Hostel Chiang Mai</div>
-      <div class="bc-row">
-        <div><div class="label">เช็คอิน</div><div class="value">24 ธ.ค.</div></div>
-        <div><div class="label">เช็คเอาท์</div><div class="value">26 ธ.ค.</div></div>
-        <div><div class="label">ผู้เข้าพัก</div><div class="value">2</div></div>
-      </div>
-      <div class="bc-foot">
-        <div class="bc-price">฿1,890 / คืน</div>
-        <div class="bc-dots"><span></span><span></span><span></span></div>
+      <p class="hs-caption" id="hero-slider-caption">ใบเสร็จพร้อมสถานะชำระเงินชัดเจน สร้างความน่าเชื่อถือให้ลูกค้ากล้าโอนมัดจำก่อน</p>
+      <div class="hs-dots" id="hero-slider-dots">
+        <button class="active" aria-label="สไลด์ 1"></button>
+        <button aria-label="สไลด์ 2"></button>
+        <button aria-label="สไลด์ 3"></button>
+        <button aria-label="สไลด์ 4"></button>
       </div>
     </div>
   </div>
@@ -208,5 +206,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="js/nav.js"></script>
 <script src="js/animations.js"></script>
+<script src="js/hero-slider.js"></script>
 </body>
 </html>
