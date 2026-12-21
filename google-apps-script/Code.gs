@@ -21,7 +21,7 @@
  *      > เวอร์ชัน: New version > Deploy อีกครั้ง เพื่อให้การแก้ไขมีผลจริง
  */
 
-var TO_EMAIL = "nuttiw.suphalerk@gmail.com";
+var TO_EMAIL = "dev.tiwtel@gmail.com";
 var SHEET_NAME = "Demo Requests";
 
 function doPost(e) {

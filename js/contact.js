@@ -1,7 +1,7 @@
 // Tiwtel — Contact form
 // เว็บไซต์นี้เป็น static site ไม่มีเซิร์ฟเวอร์ backend ของตัวเอง
 // ฟอร์มนี้จึงส่งข้อมูลไปที่ Google Apps Script Web App (ดูโค้ดเต็มที่ google-apps-script/Code.gs)
-// ซึ่งจะบันทึกคำขอลง Google Sheet และส่งอีเมลแจ้งเตือนไปที่ nuttiw.suphalerk@gmail.com ทันที
+// ซึ่งจะบันทึกคำขอลง Google Sheet และส่งอีเมลแจ้งเตือนไปที่ dev.tiwtel@gmail.com ทันที
 //
 // ทำไมใช้ Apps Script แทน FormSubmit: Apps Script Web App เป็นเซิร์ฟเวอร์ของ Google
 // เอง ไม่ต้องรอ "ยืนยันอีเมล" ครั้งแรกเหมือน FormSubmit และใช้งานได้ทันทีแม้ทดสอบ

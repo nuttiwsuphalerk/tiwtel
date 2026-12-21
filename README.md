@@ -28,7 +28,7 @@ assets/clients/              รูปจริงของลูกค้าท
 
 ## ฟอร์ม "ขอดูเดโม" (ตั้งค่าแล้ว)
 
-ฟอร์มในหน้า `contact.html` ส่งข้อมูลไปที่ Google Apps Script Web App ที่ deploy ไว้แล้ว (ดูโค้ดเต็มที่ `google-apps-script/Code.gs`) ทุกคำขอเดโมจะถูกบันทึกเป็นแถวใน Google Sheet (แท็บ "Demo Requests") และส่งอีเมลแจ้งเตือนไปที่ `nuttiw.suphalerk@gmail.com` ทันที ไม่ต้องรอ "ยืนยันอีเมล" แบบบริการฟอร์มภายนอกอื่นๆ
+ฟอร์มในหน้า `contact.html` ส่งข้อมูลไปที่ Google Apps Script Web App ที่ deploy ไว้แล้ว (ดูโค้ดเต็มที่ `google-apps-script/Code.gs`) ทุกคำขอเดโมจะถูกบันทึกเป็นแถวใน Google Sheet (แท็บ "Demo Requests") และส่งอีเมลแจ้งเตือนไปที่ `dev.tiwtel@gmail.com` ทันที ไม่ต้องรอ "ยืนยันอีเมล" แบบบริการฟอร์มภายนอกอื่นๆ
 
 ถ้าต้อง deploy เวอร์ชันใหม่ของ Apps Script ในอนาคต (แก้โค้ด `Code.gs` แล้วต้อง Deploy ใหม่) จะได้ URL ใหม่ — ต้องนำไปแทนที่ URL เดิมทั้ง 2 จุด: ตัวแปร `APPS_SCRIPT_URL` ใน `js/contact.js` และ `action="..."` ของ `<form id="demo-form">` ใน `contact.html`
 
@@ -48,5 +48,5 @@ assets/clients/              รูปจริงของลูกค้าท
 ## ติดต่อ (ในเว็บไซต์)
 
 - LINE ID: `@192vktjl`
-- อีเมล: `nuttiw.suphalerk@gmail.com`
+- อีเมล: `dev.tiwtel@gmail.com`
 - ลูกค้าอ้างอิง (NAMA): `https://namahostel.com`
