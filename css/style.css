@@ -1,9 +1,10 @@
-/* Tiwtel — "Lacquer & Linen": a boutique-hospitality identity, not a SaaS dashboard.
-   Palette and type are drawn from the brand's own case study (NAMA Hostel's oxblood
-   signage on white tile, teak interiors) rather than a generic dark-glass/neon-aurora
-   tech look. One accent (oxblood), one quiet secondary (brass), used sparingly. Blur
-   is reserved for the nav alone — every other surface is a flat, bordered panel, which
-   is also what keeps scroll performance smooth on mobile. */
+/* Tiwtel — a premium boutique-hospitality identity: warm espresso ground,
+   antique gold as the primary accent, deep emerald as the secondary note —
+   the classic five-star hotel pairing (think brass fittings + bottle-green
+   velvet) instead of a generic dark-glass/neon-aurora tech look or a single
+   loud oxblood accent. Blur is reserved for the nav alone — every other
+   surface is a flat, bordered panel, which also keeps scroll performance
+   smooth on mobile. */
 
 :root {
   /* Warm espresso ground (not cold blue-black) for dark sections */
@@ -26,21 +27,21 @@
   --line-strong: rgba(244, 236, 223, 0.24);
   --glass-border: var(--line); /* back-compat alias for inline styles across the pages */
 
-  /* Oxblood — the one accent, straight off NAMA's own signage */
-  --maroon: #8a3430;
-  --maroon-bright: #ab4440;
-  --maroon-deep: #5c211e;
-  --maroon-ink: #fbeae8;
+  /* Antique gold — the primary accent (names kept for back-compat with inline styles) */
+  --maroon: #8a6b2e;
+  --maroon-bright: #b68d42;
+  --maroon-deep: #4a3817;
+  --maroon-ink: #fbf3e3;
 
-  /* Muted brass — used sparingly, never as a second neon accent */
-  --brass: #c7a24a;
-  --brass-ink: #241c16;
+  /* Deep emerald — the secondary note, used for badges/labels to sit apart from gold */
+  --brass: #4a7360;
+  --brass-ink: #0f1a14;
 
-  /* Deep jade — a third, rarer note (tropical-plant green, not SaaS-teal) */
-  --jade: #3f5d52;
+  /* Darker bottle-green — a third, rarer shadow note */
+  --jade: #26402f;
 
-  --font-display: 'Fraunces', 'Noto Serif Thai', 'Sarabun', serif;
-  --font-text: 'Inter', 'Noto Sans Thai', system-ui, sans-serif;
+  --font-display: 'Kanit', 'Noto Sans Thai', sans-serif;
+  --font-text: 'Sarabun', 'Noto Sans Thai', system-ui, sans-serif;
 
   --radius-sm: 6px;
   --radius-md: 4px 18px 4px 18px;
@@ -69,12 +70,12 @@ html, body {
 h1, h2, h3 {
   font-family: var(--font-display);
   margin: 0;
-  font-weight: 500;
+  font-weight: 600;
   color: inherit;
-  letter-spacing: -0.005em;
+  letter-spacing: 0;
 }
 
-h1 { font-size: 52px; line-height: 1.08; font-weight: 450; }
+h1 { font-size: 52px; line-height: 1.12; font-weight: 600; }
 h2 { font-size: 32px; line-height: 1.2; }
 h3 { font-size: 19px; line-height: 1.4; font-weight: 600; font-family: var(--font-text); }
 
@@ -189,7 +190,7 @@ body { padding-top: 112px; }
 }
 .btn:disabled { opacity: .7; cursor: default; }
 .btn:hover { transform: translateY(-2px); }
-.btn-primary { background: var(--maroon); color: var(--maroon-ink); box-shadow: 0 14px 30px -12px rgba(138,52,48,0.55); }
+.btn-primary { background: var(--maroon); color: var(--maroon-ink); box-shadow: 0 14px 30px -12px rgba(138,107,46,0.55); }
 .btn-primary:hover { opacity: 1; background: var(--maroon-bright); }
 .btn-outline { background: transparent; border-color: var(--line-strong); color: var(--ink); }
 .btn-outline:hover { border-color: var(--ink); background: rgba(244,236,223,0.06); }
@@ -235,7 +236,7 @@ body { padding-top: 112px; }
   transition: transform .4s var(--ease), border-color .4s var(--ease);
 }
 .card:hover { transform: translateY(-3px); border-color: var(--line-strong); }
-.card.accent { border-color: rgba(138,52,48,0.5); border-left: 3px solid var(--maroon); }
+.card.accent { border-color: rgba(138,107,46,0.5); border-left: 3px solid var(--maroon); }
 .card p { font-size: 14px; line-height: 1.6; color: var(--ink-muted); }
 .card .icon {
   width: 40px; height: 40px; border-radius: 10px;
@@ -262,8 +263,8 @@ body { padding-top: 112px; }
   font-size: 12px;
   font-weight: 600;
   color: var(--brass);
-  background: rgba(199,162,74,0.12);
-  border: 1px solid rgba(199,162,74,0.32);
+  background: rgba(74,115,96,0.12);
+  border: 1px solid rgba(74,115,96,0.32);
 }
 
 /* ---------- "Signature" panel — reserved for CTA bands/forms/modals, a warm flat
@@ -296,71 +297,78 @@ body { padding-top: 112px; }
 }
 .section-paper .rule { background: var(--maroon); }
 
-/* ---------- Cinematic hero band — full-bleed photography with a warm scrim and
-   grain, replacing the floating glass "booking card" + blurred aurora orbs ---------- */
+/* ---------- Cinematic hero — a rich gold-lit gradient ground with the real
+   admin dashboard floating as the hero's proof shot (not stock/client photography
+   blurred into a backdrop — the product itself is the premium visual here) ---------- */
 .hero-cinematic {
   position: relative;
-  min-height: 86vh;
   display: flex;
-  align-items: flex-end;
+  flex-direction: column;
+  justify-content: flex-start;
   overflow: hidden;
   margin-top: -112px;
   padding-top: 112px;
-}
-.hero-cinematic .hero-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-.hero-cinematic .hero-bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 30%;
-  transform: scale(1.08);
-  filter: saturate(0.85) brightness(0.62);
-}
-.hero-cinematic .hero-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
   background:
-    linear-gradient(0deg, var(--bg) 2%, rgba(27,21,17,0.35) 46%, rgba(27,21,17,0.15) 70%),
-    linear-gradient(100deg, rgba(18,13,10,0.78) 0%, rgba(18,13,10,0.2) 62%);
+    radial-gradient(ellipse 900px 480px at 50% -8%, rgba(182,141,66,0.20), transparent 60%),
+    linear-gradient(180deg, var(--bg-deep) 0%, var(--bg) 78%);
 }
 .hero-cinematic .hero-content {
   position: relative;
   z-index: 2;
-  padding: 72px 0 72px;
+  padding: 96px 0 0;
   max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
-.hero-cinematic .hero-content .pill {
-  background: rgba(27,21,17,0.5);
-  backdrop-filter: blur(6px);
+.hero-cinematic .hero-shot {
+  position: relative;
+  z-index: 2;
+  width: min(880px, 92%);
+  margin: 40px auto 0;
+}
+.hero-cinematic .hero-shot img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 560px;
+  margin: 0 auto;
+  display: block;
+  filter: drop-shadow(0 50px 70px rgba(0,0,0,0.55));
 }
 @media (max-width: 760px) {
-  .hero-cinematic { min-height: 100vh; align-items: flex-end; }
-  .hero-cinematic .hero-content { padding-bottom: 48px; }
+  .hero-cinematic .hero-content { padding-top: 56px; }
+  .hero-cinematic .hero-shot { margin-top: 28px; }
 }
 
-/* Muted photo band for the inner-page text heroes (features/pricing/showcase/
-   property-types/contact) — every page opens on real photography, not flat color */
+/* Same gold-lit gradient ground for the inner-page text heroes (features/pricing/
+   showcase/property-types/contact), each with its own admin-dashboard proof shot */
 .hero-band {
   position: relative;
   overflow: hidden;
+  background:
+    radial-gradient(ellipse 900px 420px at 50% -8%, rgba(182,141,66,0.18), transparent 60%),
+    linear-gradient(180deg, var(--bg-deep) 0%, var(--bg) 70%);
 }
 .hero-cinematic { overflow: hidden; }
-.hero-band .hero-bg { position: absolute; inset: 0; z-index: 0; }
-.hero-band .hero-bg img {
-  width: 100%; height: 100%; object-fit: cover; object-position: center 35%;
-  filter: saturate(0.7) brightness(0.4);
-  transform: scale(1.05);
-}
-.hero-band .hero-scrim {
-  position: absolute; inset: 0; z-index: 1;
-  background: linear-gradient(0deg, var(--bg) 4%, rgba(27,21,17,0.55) 55%, rgba(27,21,17,0.35) 100%);
-}
 .hero-band .container { position: relative; z-index: 2; }
+.hero-band .hero-shot {
+  position: relative;
+  z-index: 2;
+  width: min(720px, 92%);
+  margin: 36px auto 0;
+}
+.hero-band .hero-shot img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 440px;
+  margin: 0 auto;
+  display: block;
+  filter: drop-shadow(0 40px 60px rgba(0,0,0,0.5));
+}
 
 /* Legacy hero-visual (kept only as a safety net for any page still referencing it) */
 .hero-visual { position: relative; min-height: 360px; display: flex; align-items: center; justify-content: center; }
@@ -513,10 +521,10 @@ select option { background: #241c16; color: var(--ink); }
   width: 56px; height: 56px;
   display: flex; align-items: center; justify-content: center;
   border-radius: 50%;
-  background: rgba(138,52,48,0.16);
+  background: rgba(138,107,46,0.16);
   color: var(--maroon-bright);
   font-size: 26px;
-  border: 1px solid rgba(138,52,48,0.4);
+  border: 1px solid rgba(138,107,46,0.4);
 }
 .modal-close {
   position: absolute;
