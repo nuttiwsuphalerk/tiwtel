@@ -1,47 +1,46 @@
-/* Tiwtel — a premium boutique-hospitality identity: warm espresso ground,
-   antique gold as the primary accent, deep emerald as the secondary note —
-   the classic five-star hotel pairing (think brass fittings + bottle-green
-   velvet) instead of a generic dark-glass/neon-aurora tech look or a single
-   loud oxblood accent. Blur is reserved for the nav alone — every other
-   surface is a flat, bordered panel, which also keeps scroll performance
-   smooth on mobile. */
+/* Tiwtel — a premium "black-tie" neutral identity: near-black ground, warm
+   beige ink, and a single gold accent carrying every button and highlight —
+   the jeweller/watchmaker palette (black, beige, brown + gold) instead of a
+   generic dark-glass/neon-aurora tech look or a multi-hue accent scheme.
+   Blur is reserved for the nav alone — every other surface is a flat,
+   bordered panel, which also keeps scroll performance smooth on mobile. */
 
 :root {
-  /* Warm espresso ground (not cold blue-black) for dark sections */
-  --bg: #1b1511;
-  --bg-deep: #120d0a;
-  --bg-raise: #241c16;
+  /* Near-black ground (neutral, not warm-brown) for dark sections */
+  --bg: #15120e;
+  --bg-deep: #0f0d0b;
+  --bg-raise: #1d1a16;
 
-  /* Warm linen ground for paper/light sections */
-  --paper: #f1e8da;
-  --paper-raise: #e8dcc8;
-  --paper-ink: #241c16;
-  --paper-ink-muted: rgba(36, 28, 22, 0.64);
-  --paper-ink-faint: rgba(36, 28, 22, 0.42);
-  --paper-line: rgba(36, 28, 22, 0.14);
+  /* Warm beige ground for paper/light sections */
+  --paper: #ece2cd;
+  --paper-raise: #e0d2b2;
+  --paper-ink: #2b2015;
+  --paper-ink-muted: rgba(43, 32, 21, 0.64);
+  --paper-ink-faint: rgba(43, 32, 21, 0.42);
+  --paper-line: rgba(43, 32, 21, 0.14);
 
-  --ink: #f4ecdf;
-  --ink-muted: rgba(244, 236, 223, 0.66);
-  --ink-faint: rgba(244, 236, 223, 0.40);
-  --line: rgba(244, 236, 223, 0.14);
-  --line-strong: rgba(244, 236, 223, 0.24);
+  --ink: #e8ddc8;
+  --ink-muted: rgba(232, 221, 200, 0.66);
+  --ink-faint: rgba(232, 221, 200, 0.40);
+  --line: rgba(232, 221, 200, 0.14);
+  --line-strong: rgba(232, 221, 200, 0.24);
   --glass-border: var(--line); /* back-compat alias for inline styles across the pages */
 
-  /* Antique gold — the primary accent (names kept for back-compat with inline styles) */
-  --maroon: #8a6b2e;
-  --maroon-bright: #b68d42;
-  --maroon-deep: #4a3817;
-  --maroon-ink: #fbf3e3;
+  /* Gold — the one accent, carries every button/link/highlight (names kept for back-compat with inline styles) */
+  --maroon: #b4872e;
+  --maroon-bright: #caa43c;
+  --maroon-deep: #6b4a21;
+  --maroon-ink: #171310;
 
-  /* Deep emerald — the secondary note, used for badges/labels to sit apart from gold */
-  --brass: #4a7360;
-  --brass-ink: #0f1a14;
+  /* Warm taupe/bronze — a muted secondary note, used sparingly to vary icon chips */
+  --brass: #8a7257;
+  --brass-ink: #1d1a16;
 
-  /* Darker bottle-green — a third, rarer shadow note */
-  --jade: #26402f;
+  /* Deep umber — a third, rarer shadow note (replaces the old bottle-green) */
+  --jade: #4a3420;
 
-  --font-display: 'Kanit', 'Noto Sans Thai', sans-serif;
-  --font-text: 'Sarabun', 'Noto Sans Thai', system-ui, sans-serif;
+  --font-display: "Google Sans", -apple-system, BlinkMacSystemFont, "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", "Adwaita Sans", Cantarell, Ubuntu, Roboto, Noto, Helvetica, Arial, sans-serif;
+  --font-text: "Google Sans", -apple-system, BlinkMacSystemFont, "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", "Adwaita Sans", Cantarell, Ubuntu, Roboto, Noto, Helvetica, Arial, sans-serif;
 
   /* A single, standard radius scale — uniform corners throughout (no mixed
      sharp/round "corner-cut" shapes, which read as inconsistent) */
@@ -193,7 +192,7 @@ body { padding-top: 112px; }
 }
 .btn:disabled { opacity: .7; cursor: default; }
 .btn:hover { transform: translateY(-2px); }
-.btn-primary { background: var(--maroon); color: var(--maroon-ink); box-shadow: 0 14px 30px -12px rgba(138,107,46,0.55); }
+.btn-primary { background: var(--maroon); color: var(--maroon-ink); box-shadow: 0 14px 30px -12px rgba(180,135,46,0.55); }
 .btn-primary:hover { opacity: 1; background: var(--maroon-bright); }
 .btn-outline { background: transparent; border-color: var(--line-strong); color: var(--ink); }
 .btn-outline:hover { border-color: var(--ink); background: rgba(244,236,223,0.06); }
@@ -239,11 +238,18 @@ body { padding-top: 112px; }
   transition: transform .4s var(--ease), border-color .4s var(--ease);
 }
 .card:hover { transform: translateY(-3px); border-color: var(--line-strong); }
-.card.accent { border-color: rgba(138,107,46,0.5); border-left: 3px solid var(--maroon); }
+.card.accent { border-color: rgba(180,135,46,0.5); border-left: 3px solid var(--maroon); }
 .card p { font-size: 14px; line-height: 1.6; color: var(--ink-muted); }
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.card-head h3 { flex: 1; min-width: 0; }
 .card .icon {
   width: 40px; height: 40px; border-radius: var(--radius-sm);
   display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
   background: rgba(244,236,223,0.06);
   border: 1px solid var(--line);
   color: var(--maroon-bright);
@@ -266,8 +272,8 @@ body { padding-top: 112px; }
   font-size: 12px;
   font-weight: 600;
   color: var(--brass);
-  background: rgba(74,115,96,0.12);
-  border: 1px solid rgba(74,115,96,0.32);
+  background: rgba(138,114,87,0.12);
+  border: 1px solid rgba(138,114,87,0.32);
 }
 
 /* ---------- "Signature" panel — reserved for CTA bands/forms/modals, a warm flat
@@ -312,7 +318,7 @@ body { padding-top: 112px; }
   margin-top: -112px;
   padding-top: 112px;
   background:
-    radial-gradient(ellipse 900px 480px at 50% -8%, rgba(182,141,66,0.20), transparent 60%),
+    radial-gradient(ellipse 900px 480px at 50% -8%, rgba(202,164,60,0.20), transparent 60%),
     linear-gradient(180deg, var(--bg-deep) 0%, var(--bg) 78%);
 }
 .hero-cinematic .hero-content {
@@ -352,7 +358,7 @@ body { padding-top: 112px; }
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 900px 420px at 50% -8%, rgba(182,141,66,0.18), transparent 60%),
+    radial-gradient(ellipse 900px 420px at 50% -8%, rgba(202,164,60,0.18), transparent 60%),
     linear-gradient(180deg, var(--bg-deep) 0%, var(--bg) 70%);
 }
 .hero-cinematic { overflow: hidden; }
@@ -524,10 +530,10 @@ select option { background: #241c16; color: var(--ink); }
   width: 56px; height: 56px;
   display: flex; align-items: center; justify-content: center;
   border-radius: 50%;
-  background: rgba(138,107,46,0.16);
+  background: rgba(180,135,46,0.16);
   color: var(--maroon-bright);
   font-size: 26px;
-  border: 1px solid rgba(138,107,46,0.4);
+  border: 1px solid rgba(180,135,46,0.4);
 }
 .modal-close {
   position: absolute;
