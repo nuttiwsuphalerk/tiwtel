@@ -82,9 +82,21 @@ function handleSubmit(event) {
   return false;
 }
 
+function prefillInterest() {
+  const params = new URLSearchParams(window.location.search);
+  const interest = params.get("interest");
+  if (!interest) return;
+  const textarea = document.getElementById("message");
+  if (!textarea || textarea.value.trim()) return;
+  const labels = { standard: "Standard", pro: "Pro", custom: "Custom" };
+  const label = labels[interest.toLowerCase()] || interest;
+  textarea.value = "สนใจแพ็กเกจ: " + label;
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   const form = document.getElementById("demo-form");
   if (form) form.addEventListener("submit", handleSubmit);
+  prefillInterest();
 
   const closeBtn = document.getElementById("thank-you-close");
   const okBtn = document.getElementById("thank-you-ok");
