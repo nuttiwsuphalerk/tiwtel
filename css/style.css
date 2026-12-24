@@ -39,8 +39,14 @@
   /* Deep umber — a third, rarer shadow note (replaces the old bottle-green) */
   --jade: #4a3420;
 
-  --font-display: "Google Sans", -apple-system, BlinkMacSystemFont, "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", "Adwaita Sans", Cantarell, Ubuntu, Roboto, Noto, Helvetica, Arial, sans-serif;
-  --font-text: "Google Sans", -apple-system, BlinkMacSystemFont, "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", "Adwaita Sans", Cantarell, Ubuntu, Roboto, Noto, Helvetica, Arial, sans-serif;
+  /* None of these system fonts contain Thai glyphs, so Thai text (almost
+     all visible copy on this site) would otherwise silently fall through
+     to whatever Thai font each OS happens to ship — invisible and
+     uncontrolled. 'Noto Sans Thai' is appended so Thai characters render
+     consistently everywhere; English/numbers still use the real system
+     font untouched, since browsers pick a fallback per-character. */
+  --font-display: "Google Sans", -apple-system, BlinkMacSystemFont, "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", "Adwaita Sans", Cantarell, Ubuntu, Roboto, Noto, Helvetica, Arial, "Noto Sans Thai", sans-serif;
+  --font-text: "Google Sans", -apple-system, BlinkMacSystemFont, "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", "Adwaita Sans", Cantarell, Ubuntu, Roboto, Noto, Helvetica, Arial, "Noto Sans Thai", sans-serif;
 
   /* A single, standard radius scale — uniform corners throughout (no mixed
      sharp/round "corner-cut" shapes, which read as inconsistent) */
