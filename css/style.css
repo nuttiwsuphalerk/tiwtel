@@ -39,14 +39,13 @@
   /* Deep umber — a third, rarer shadow note (replaces the old bottle-green) */
   --jade: #4a3420;
 
-  /* None of these system fonts contain Thai glyphs, so Thai text (almost
-     all visible copy on this site) would otherwise silently fall through
-     to whatever Thai font each OS happens to ship — invisible and
-     uncontrolled. 'Noto Sans Thai' is appended so Thai characters render
-     consistently everywhere; English/numbers still use the real system
-     font untouched, since browsers pick a fallback per-character. */
-  --font-display: "Google Sans", -apple-system, BlinkMacSystemFont, "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", "Adwaita Sans", Cantarell, Ubuntu, Roboto, Noto, Helvetica, Arial, "Noto Sans Thai", sans-serif;
-  --font-text: "Google Sans", -apple-system, BlinkMacSystemFont, "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", "Adwaita Sans", Cantarell, Ubuntu, Roboto, Noto, Helvetica, Arial, "Noto Sans Thai", sans-serif;
+  /* Matches the NAMA admin dashboard (the actual product shown in every
+     hero screenshot on this site) so the marketing site and the product
+     feel like one brand: Fraunces for display/headings, Inter for body,
+     with the matching Thai serif/sans counterparts as first-class
+     fallbacks (not an afterthought) since most copy here is Thai. */
+  --font-display: 'Fraunces', 'Noto Serif Thai', Georgia, serif;
+  --font-text: 'Inter', 'Noto Sans Thai', -apple-system, sans-serif;
 
   /* A single, standard radius scale — uniform corners throughout (no mixed
      sharp/round "corner-cut" shapes, which read as inconsistent) */
