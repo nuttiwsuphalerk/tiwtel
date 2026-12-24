@@ -1,7 +1,7 @@
 # Tiwtel — Official Website
 
 เว็บไซต์ทางการของแบรนด์ Tiwtel (Hospitality Website Platform) — เว็บไซต์เทมเพลตสำหรับธุรกิจที่พัก พร้อมระบบจองและจัดการหลังบ้านครบวงจร
-ธีม: liquid glass UI บนพื้นหลังเข้ม พร้อม scroll animation (GSAP + ScrollTrigger)
+ธีม: "Lacquer & Linen" — อัตลักษณ์โบติกที่พักไทย (อ้างอิงป้าย NAMA Hostel) พร้อม scroll animation (GSAP + ScrollTrigger)
 
 ## โครงสร้างไฟล์
 
@@ -12,7 +12,7 @@ property-types.html     ประเภทที่พักที่รอง�
 showcase.html           ผลงานลูกค้า (Client Showcase)
 pricing.html            แพ็กเกจราคา
 contact.html            ติดต่อ / ขอดูเดโม
-css/style.css           ดีไซน์โทเค็น (liquid glass) และสไตล์หลักของทั้งเว็บ
+css/style.css           ดีไซน์โทเค็น (Lacquer & Linen) และสไตล์หลักของทั้งเว็บ
 js/animations.js        scroll reveal, word-split headline, floating/tilt card (GSAP)
 js/showcase.js          รายชื่อลูกค้าใน Client Showcase (เพิ่มลูกค้าใหม่ที่นี่)
 js/contact.js           การจัดการฟอร์มติดต่อ (ส่งเข้า Google Apps Script — ดูด้านล่าง)
@@ -40,9 +40,10 @@ assets/clients/              รูปจริงของลูกค้าท
 
 ## ดีไซน์
 
-- ธีม liquid glass: พื้นหลังเข้ม `#090b0a` + กลุ่มแสง aurora เคลื่อนไหว + พาเนลกระจกฝ้า (`backdrop-filter: blur`)
-- สีเน้น: ทอง `#F5B94A`, เขียวมิ้นท์ `#37D8B8`, ม่วง `#9C7CF4` (ดูโทเค็นทั้งหมดใน `css/style.css`)
-- ฟอนต์: Kanit (หัวข้อ) / Sarabun (เนื้อหา) — โหลดจาก Google Fonts
+- ธีม "Lacquer & Linen": พื้นหลังเอสเพรสโซอุ่น `#1b1511` สลับกับโซนกระดาษสีลินิน `#f1e8da`, ภาพถ่ายจริงของลูกค้า (ป้าย NAMA) เป็นพื้นหลัง hero ทุกหน้า + grain เบาๆ แทนแสง aurora เดิม — ไม่ใช้ `backdrop-filter: blur` ยกเว้น nav bar จุดเดียว (เพื่อความลื่นไหลบนมือถือ)
+- สีเน้น: หินแดงอมม่วง (oxblood, ตรงกับป้าย NAMA) `#8a3430`, ทองเหลืองหม่น `#c7a24a`, เขียวหยก `#3f5d52` (ดูโทเค็นทั้งหมดใน `css/style.css`)
+- ฟอนต์: Fraunces + Noto Serif Thai (หัวข้อ, ทรง editorial) / Inter + Noto Sans Thai (เนื้อหา) — โหลดจาก Google Fonts
+- แอนิเมชัน (`js/animations.js`): hero เปิดด้วยภาพเคลื่อนช้าๆ + headline แบบม่านเปิด (clip-path), เส้นคั่น `.rule` ลากเข้ามาเมื่อเลื่อนถึง, ตัวเลขสถิตินับขึ้น (`[data-count-to]`), ภาพมี parallax เบาๆ — เลี่ยงรูปแบบ fade+slide-up แบบเดียวกันทุกส่วนที่เคยใช้
 - โทนเนื้อหา: กระชับ ตรงประเด็น ไม่ใช้คำลงท้าย ค่ะ/ครับ
 
 ## ติดต่อ (ในเว็บไซต์)
