@@ -43,9 +43,12 @@
   --font-display: 'Kanit', 'Noto Sans Thai', sans-serif;
   --font-text: 'Sarabun', 'Noto Sans Thai', system-ui, sans-serif;
 
-  --radius-sm: 6px;
-  --radius-md: 4px 18px 4px 18px;
-  --radius-lg: 4px 36px 4px 36px;
+  /* A single, standard radius scale — uniform corners throughout (no mixed
+     sharp/round "corner-cut" shapes, which read as inconsistent) */
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
   --radius-pill: 999px;
 
   --ease: cubic-bezier(.25, .8, .3, 1);
@@ -228,10 +231,10 @@ body { padding-top: 112px; }
   background: var(--bg-raise);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  padding: 30px 28px;
+  padding: 32px 28px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   min-width: 0;
   transition: transform .4s var(--ease), border-color .4s var(--ease);
 }
@@ -239,7 +242,7 @@ body { padding-top: 112px; }
 .card.accent { border-color: rgba(138,107,46,0.5); border-left: 3px solid var(--maroon); }
 .card p { font-size: 14px; line-height: 1.6; color: var(--ink-muted); }
 .card .icon {
-  width: 40px; height: 40px; border-radius: 10px;
+  width: 40px; height: 40px; border-radius: var(--radius-sm);
   display: flex; align-items: center; justify-content: center;
   background: rgba(244,236,223,0.06);
   border: 1px solid var(--line);
