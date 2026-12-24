@@ -21,12 +21,14 @@
 <link rel="icon" href="assets/favicon.ico">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/tiwtel-app-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Noto+Serif+Thai:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<div class="aurora"><span class="a1"></span><span class="a2"></span><span class="a3"></span><span class="a4"></span></div>
+<div class="grain"></div>
 <div class="noise-veil"></div>
 
 <header class="nav-wrap">
@@ -44,45 +46,60 @@
 
 <main>
 
-<section class="container section-tight" data-hero style="display:flex;flex-wrap:wrap;align-items:center;gap:48px">
-  <div style="flex:1 1 440px;display:flex;flex-direction:column;gap:22px;min-width:0">
-    <span class="pill" data-reveal style="align-self:flex-start">ระบบบริหารที่พักครบวงจร ไม่ใช่แค่เว็บไซต์</span>
-    <h1 data-words data-reveal>เว็บไซต์ของคุณเอง คือเหตุผลที่ลูกค้ากล้าโอนเงินก่อน</h1>
-    <p data-reveal style="font-size:18px;line-height:28px;color:var(--ink-muted);max-width:480px">เลิกพึ่งไลน์แอดมินที่ลูกค้าต้องเดาเอาว่าที่พักนี้มีตัวตนจริงไหม ให้ระบบจอง ใบเสร็จ และเว็บไซต์ของคุณเองเป็นหลักฐานความน่าเชื่อถือ โดยไม่ต้องแบ่งรายได้ให้ Agoda หรือ Booking.com และเมื่อธุรกิจเริ่มมีทีมงานหรือหลายสาขา Tiwtel ก็ดูแลงานหลังบ้านให้ครบ ตั้งแต่มอบหมายงานแม่บ้านไปจนถึงแบ่งสิทธิ์การเข้าถึงของทีม — ส่วนที่ระบบจองทั่วไปไม่มีให้</p>
-    <div data-reveal style="display:flex;gap:16px;flex-wrap:wrap">
-      <a href="contact.html" class="btn btn-primary">ขอดูเดโมฟรี</a>
-      <a href="features.html" class="btn btn-outline">ดูจุดเด่นทั้งหมด</a>
-    </div>
-    <div data-reveal style="display:flex;flex-direction:column;gap:16px;margin-top:8px">
-      <div style="display:flex;gap:12px;align-items:flex-start">
-        <div style="flex-shrink:0;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(245,185,74,0.15);border:1px solid rgba(245,185,74,0.35)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5B94A" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 9l2 2 4-4"/></svg></div>
-        <p style="font-size:15px;line-height:22px;color:var(--ink);margin:0">ลูกค้ากล้าโอนมัดจำมากขึ้น เพราะมีใบเสร็จและเว็บไซต์ที่ดูเป็นมืออาชีพ ไม่ใช่แค่แชทไลน์</p>
-      </div>
-      <div style="display:flex;gap:12px;align-items:flex-start">
-        <div style="flex-shrink:0;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(55,216,184,0.15);border:1px solid rgba(55,216,184,0.35)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#37D8B8" stroke-width="2" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
-        <p style="font-size:15px;line-height:22px;color:var(--ink);margin:0">ไม่พลาดการจองแม้ไม่ได้นั่งเฝ้าหน้าจอ ระบบแจ้งเตือนทันทีที่มีคนจองหรือโอนเงิน</p>
-      </div>
-      <div style="display:flex;gap:12px;align-items:flex-start">
-        <div style="flex-shrink:0;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(156,124,244,0.15);border:1px solid rgba(156,124,244,0.35)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9C7CF4" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></div>
-        <p style="font-size:15px;line-height:22px;color:var(--ink);margin:0">ไม่ต้องรอโปรแกรมเมอร์ทุกครั้งที่จะขึ้นราคาห้องช่วงไฮซีซั่น แก้เองได้ในไม่กี่วินาที</p>
+<section class="hero-cinematic" data-hero>
+  <div class="hero-bg"><img src="assets/clients/nama-chiangmai.jpg" alt="" aria-hidden="true"></div>
+  <div class="hero-scrim"></div>
+  <div class="container">
+    <div class="hero-content">
+      <span class="pill" data-reveal style="align-self:flex-start;margin-bottom:22px">ระบบบริหารที่พักครบวงจร ไม่ใช่แค่เว็บไซต์</span>
+      <h1 data-words style="margin-bottom:20px">เว็บไซต์ของคุณเอง คือเหตุผลที่ลูกค้ากล้าโอนเงินก่อน</h1>
+      <p data-reveal style="font-size:17px;line-height:27px;color:var(--ink-muted);max-width:480px;margin-bottom:28px">เลิกพึ่งไลน์แอดมินที่ลูกค้าต้องเดาเอาว่าที่พักนี้มีตัวตนจริงไหม ให้ระบบจอง ใบเสร็จ และเว็บไซต์ของคุณเองเป็นหลักฐานความน่าเชื่อถือ โดยไม่ต้องแบ่งรายได้ให้ Agoda หรือ Booking.com</p>
+      <div data-reveal style="display:flex;gap:16px;flex-wrap:wrap">
+        <a href="contact.html" class="btn btn-primary">ขอดูเดโมฟรี</a>
+        <a href="features.html" class="btn btn-outline">ดูจุดเด่นทั้งหมด</a>
       </div>
     </div>
   </div>
-  <div class="hero-visual" style="flex:1 1 420px" data-reveal>
-    <div class="orb"></div>
-    <div class="hero-slider" id="hero-slider">
-      <div class="hs-frame">
-        <img src="assets/showcase/hero-bill.png" alt="ใบเสร็จรับมัดจำของ Tiwtel พร้อมสถานะชำระเงิน" class="hs-slide active">
-        <img src="assets/showcase/hero-line.png" alt="การแจ้งเตือนการจองทาง LINE ของ Tiwtel" class="hs-slide">
-        <img src="assets/showcase/hero-overview.png" alt="หน้า Overview สรุปภาพรวมธุรกิจของ Tiwtel" class="hs-slide">
-        <img src="assets/showcase/hero-report.png" alt="หน้า Report สรุปยอดจองและรายได้ของ Tiwtel" class="hs-slide">
+</section>
+
+<section class="section">
+  <div class="container" style="display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
+    <div data-reveal style="flex:1 1 380px;display:flex;flex-direction:column;gap:20px;min-width:0">
+      <div class="rule"></div>
+      <h2 style="font-size:24px">ไม่ใช่แค่สัญญา — นี่คือระบบจริงที่ลูกค้าใช้งานอยู่ทุกวัน</h2>
+      <div style="display:flex;flex-direction:column;gap:18px;margin-top:6px">
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div style="flex-shrink:0;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(171,68,64,0.15);border:1px solid rgba(171,68,64,0.35)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ab4440" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 9l2 2 4-4"/></svg></div>
+          <p style="font-size:15px;line-height:22px;color:var(--ink);margin:0">ลูกค้ากล้าโอนมัดจำมากขึ้น เพราะมีใบเสร็จและเว็บไซต์ที่ดูเป็นมืออาชีพ ไม่ใช่แค่แชทไลน์</p>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div style="flex-shrink:0;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(63,93,82,0.15);border:1px solid rgba(63,93,82,0.35)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3f5d52" stroke-width="2" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+          <p style="font-size:15px;line-height:22px;color:var(--ink);margin:0">ไม่พลาดการจองแม้ไม่ได้นั่งเฝ้าหน้าจอ ระบบแจ้งเตือนทันทีที่มีคนจองหรือโอนเงิน</p>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div style="flex-shrink:0;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(199,162,74,0.15);border:1px solid rgba(199,162,74,0.35)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c7a24a" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></div>
+          <p style="font-size:15px;line-height:22px;color:var(--ink);margin:0">ไม่ต้องรอโปรแกรมเมอร์ทุกครั้งที่จะขึ้นราคาห้องช่วงไฮซีซั่น แก้เองได้ในไม่กี่วินาที</p>
+        </div>
       </div>
-      <p class="hs-caption" id="hero-slider-caption">ใบเสร็จพร้อมสถานะชำระเงินชัดเจน สร้างความน่าเชื่อถือให้ลูกค้ากล้าโอนมัดจำก่อน</p>
-      <div class="hs-dots" id="hero-slider-dots">
-        <button class="active" aria-label="สไลด์ 1"></button>
-        <button aria-label="สไลด์ 2"></button>
-        <button aria-label="สไลด์ 3"></button>
-        <button aria-label="สไลด์ 4"></button>
+      <div data-reveal style="display:flex;gap:36px;margin-top:16px;flex-wrap:wrap">
+        <div><div class="stat-number" data-count-to="2" data-count-suffix=" สาขา">0</div><p style="font-size:13px;color:var(--ink-faint);margin-top:4px">บริหารจากระบบเดียว</p></div>
+      </div>
+    </div>
+    <div class="hero-visual" style="flex:1 1 380px" data-reveal>
+      <div class="hero-slider" id="hero-slider">
+        <div class="hs-frame">
+          <img src="assets/showcase/hero-bill.png" alt="ใบเสร็จรับมัดจำของ Tiwtel พร้อมสถานะชำระเงิน" class="hs-slide active">
+          <img src="assets/showcase/hero-line.png" alt="การแจ้งเตือนการจองทาง LINE ของ Tiwtel" class="hs-slide">
+          <img src="assets/showcase/hero-overview.png" alt="หน้า Overview สรุปภาพรวมธุรกิจของ Tiwtel" class="hs-slide">
+          <img src="assets/showcase/hero-report.png" alt="หน้า Report สรุปยอดจองและรายได้ของ Tiwtel" class="hs-slide">
+        </div>
+        <p class="hs-caption" id="hero-slider-caption">ใบเสร็จพร้อมสถานะชำระเงินชัดเจน สร้างความน่าเชื่อถือให้ลูกค้ากล้าโอนมัดจำก่อน</p>
+        <div class="hs-dots" id="hero-slider-dots">
+          <button class="active" aria-label="สไลด์ 1"></button>
+          <button aria-label="สไลด์ 2"></button>
+          <button aria-label="สไลด์ 3"></button>
+          <button aria-label="สไลด์ 4"></button>
+        </div>
       </div>
     </div>
   </div>
@@ -91,22 +108,22 @@
 <section class="section">
   <div class="container grid grid-4" data-stagger>
     <div class="card">
-      <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F6F5F1" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9"/><path d="M9 20v-6h6v6"/></svg></div>
+      <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f4ecdf" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9"/><path d="M9 20v-6h6v6"/></svg></div>
       <h3>หลายประเภทที่พัก ระบบเดียว</h3>
       <p>ห้องพักรายวัน (โฮสเทล โรงแรม โฮมสเตย์/วิลล่า ห้องนอนรวม) และห้องเช่ารายเดือน เปลี่ยนโหมดได้โดยไม่ต้องสร้างเว็บใหม่</p>
     </div>
     <div class="card">
-      <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F6F5F1" stroke-width="1.8" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></div>
+      <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f4ecdf" stroke-width="1.8" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></div>
       <h3>ดีไซน์ระดับ Cinematic</h3>
       <p>ภาพใหญ่ สวย พรีเมียม พร้อมแอนิเมชันขณะเลื่อนหน้าจอ ไม่ใช่เว็บเทมเพลตทั่วไปที่ดูเหมือนกันหมด</p>
     </div>
     <div class="card">
-      <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F6F5F1" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg></div>
+      <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f4ecdf" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg></div>
       <h3>สองภาษาในตัว</h3>
       <p>ไทย/อังกฤษพร้อมใช้ รองรับลูกค้าต่างชาติได้ตั้งแต่วันแรก</p>
     </div>
     <div class="card">
-      <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F6F5F1" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></div>
+      <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f4ecdf" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></div>
       <h3>แก้เนื้อหาเองผ่าน Google Sheets</h3>
       <p>แก้ราคา ห้องพัก สาขา โปรโมชัน ได้ทันที ไม่ต้องรอโปรแกรมเมอร์</p>
     </div>
@@ -182,7 +199,7 @@
       <span class="footer-heading">ติดต่อเรา</span>
       <a class="btn-line btn-line-sm" href="https://line.me/ti/p/@192vktjl" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 5.73 2 10.3c0 2.78 1.69 5.24 4.26 6.76-.14.5-.9 3.1-.93 3.3 0 0-.02.16.08.22.1.06.22.02.22.02.3-.04 3.44-2.26 3.98-2.63A13.6 13.6 0 0 0 12 18.6c5.52 0 10-3.73 10-8.3S17.52 2 12 2Z"/></svg>Tiwtel Official</a>
       <span>อีเมล: dev.tiwtel@gmail.com</span>
-      <a href="contact.html" style="color:var(--amber);font-weight:600">ขอดูเดโมฟรี →</a>
+      <a href="contact.html" style="color:var(--maroon-bright);font-weight:600">ขอดูเดโมฟรี →</a>
     </div>
   </div>
   <div class="container footer-bottom">© 2026 Tiwtel สงวนลิขสิทธิ์ทุกประการ</div>
