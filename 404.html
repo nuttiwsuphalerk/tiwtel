@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>ไม่พบหน้านี้ — Tiwtel</title>
+    <script>
+      // The /demo admin app is a client-side router (React Router) with no
+      // server-side routes of its own, so a hard refresh or a direct link to
+      // something like /demo/admin?tab=report asks this static host for a file
+      // that doesn't exist, and lands here. Hosts that support _redirects
+      // (Netlify, Cloudflare Pages) or vercel.json (Vercel) never reach this
+      // page for a /demo/* path — see those files at the repo root. This page
+      // is the fallback for a host (e.g. GitHub Pages) that only supports one
+      // site-wide 404 page: stash the real path the visitor asked for, then
+      // send them to /demo/, whose own index.html restores it before the app
+      // reads the URL.
+      if (location.pathname.indexOf('/demo/') === 0 || location.pathname === '/demo') {
+        sessionStorage.setItem('tiwtel-demo-redirect', location.pathname + location.search + location.hash);
+        location.replace('/demo/');
+      }
+    </script>
+    <style>
+      body { font-family: Inter, 'Noto Sans Thai', sans-serif; background: #15120e; color: #e8ddc8; display: flex; min-height: 100vh; align-items: center; justify-content: center; margin: 0; }
+      .card { text-align: center; padding: 24px; }
+      a { color: #caa43c; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>ไม่พบหน้านี้</h1>
+      <p>ลิงก์นี้อาจไม่ถูกต้องหรือถูกย้ายแล้ว</p>
+      <p><a href="/">กลับหน้าแรก Tiwtel</a></p>
+    </div>
+  </body>
+</html>
