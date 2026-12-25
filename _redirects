@@ -1,7 +1,12 @@
-# Netlify / Cloudflare Pages: the /demo admin app is a client-side (React
-# Router) single-page app with no server-side routes of its own, so a hard
-# refresh or a direct link to something like /demo/admin?tab=report needs to
-# still serve demo/index.html (which then reads the real path itself) instead
-# of a real 404. See also 404.html (GitHub Pages fallback) and vercel.json
-# (Vercel), which do the same thing for hosts that don't read this file.
-/demo/*  /demo/index.html  200
+# Netlify / Cloudflare: the /demo admin app is a client-side (React Router)
+# single-page app with no server-side routes of its own, so a hard refresh or
+# a direct link to something like /demo/admin?tab=report needs to still serve
+# demo/index.html (which then reads the real path itself) instead of a real
+# 404. See also 404.html (GitHub Pages fallback) and vercel.json (Vercel),
+# which do the same thing for hosts that don't read this file.
+#
+# The destination is "/demo/" (a directory), not "/demo/index.html" directly:
+# Cloudflare auto-strips a trailing "/index.html" off URLs, and a rule whose
+# destination it would strip right back down to something matching its own
+# glob is rejected at deploy time as a false "infinite loop".
+/demo/*  /demo/  200
