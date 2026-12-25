@@ -39,16 +39,33 @@
         }
       })();
     </script>
-    <style>#demo-banner{z-index:2147483000;color:#e8ddc8;background:#15120e;border-radius:999px;flex-wrap:wrap;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:8px 16px;font-family:Inter,Noto Sans Thai,sans-serif;font-size:13px;line-height:1.4;display:flex;position:fixed;bottom:16px;left:50%;transform:translate(-50%);box-shadow:0 6px 24px #00000059}#demo-banner a{color:#caa43c;font-weight:600;text-decoration:underline}#demo-banner button{color:#e8ddc8;cursor:pointer;background:0 0;border:1px solid #b4872e;border-radius:999px;padding:3px 10px;font-family:inherit;font-size:12px}</style>
+    <style>#demo-banner{z-index:2147483000;color:#e8ddc8;background:#15120e;border-radius:999px;flex-wrap:wrap;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:8px 16px;font-family:Inter,Noto Sans Thai,sans-serif;font-size:13px;line-height:1.4;display:flex;position:fixed;bottom:16px;left:50%;transform:translate(-50%);box-shadow:0 6px 24px #00000059}#demo-banner a{color:#caa43c;font-weight:600;text-decoration:underline}#demo-banner button{color:#e8ddc8;cursor:pointer;background:0 0;border:1px solid #b4872e;border-radius:999px;padding:3px 10px;font-family:inherit;font-size:12px}#demo-banner-close{margin-left:2px;border:none!important;padding:2px 4px!important;font-size:15px!important;line-height:1!important}@media (width<=640px){#demo-banner{max-width:calc(100vw - 20px);padding:10px 14px;font-size:12px;display:none;bottom:10px}#demo-banner.demo-banner-open{display:flex}#demo-badge{z-index:2147483000;color:#caa43c;background:#15120e;border:1px solid #b4872e;border-radius:50%;justify-content:center;align-items:center;width:34px;height:34px;font-family:Inter,sans-serif;font-size:10px;font-weight:700;display:flex;position:fixed;bottom:10px;right:10px;box-shadow:0 4px 16px #00000059}#demo-badge.demo-badge-hidden{display:none}}@media (width>=641px){#demo-badge{display:none}}</style>
     <script type="module" crossorigin src="/demo/assets/index-CCVHc4uq.js"></script>
     <link rel="stylesheet" crossorigin href="/demo/assets/index-CrYBiC76.css">
   </head>
   <body>
     <div id="root"></div>
+    <button type="button" id="demo-badge" aria-label="แสดงข้อความเดโม">DEMO</button>
     <div id="demo-banner">
       <span>เดโม — ข้อมูลทั้งหมดเป็นตัวอย่าง ไม่ใช่ข้อมูลลูกค้าจริง</span>
       <a href="https://tiwtel.com">กลับหน้าเว็บ Tiwtel</a>
       <button type="button" id="demo-reset">รีเซ็ตข้อมูลเดโม</button>
+      <button type="button" id="demo-banner-close" aria-label="ปิด">×</button>
     </div>
+    <script>
+      (function () {
+        var banner = document.getElementById('demo-banner');
+        var badge = document.getElementById('demo-badge');
+        var closeBtn = document.getElementById('demo-banner-close');
+        badge.addEventListener('click', function () {
+          banner.classList.add('demo-banner-open');
+          badge.classList.add('demo-badge-hidden');
+        });
+        closeBtn.addEventListener('click', function () {
+          banner.classList.remove('demo-banner-open');
+          badge.classList.remove('demo-badge-hidden');
+        });
+      })();
+    </script>
   </body>
 </html>
