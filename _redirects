@@ -5,8 +5,14 @@
 # 404. See also 404.html (GitHub Pages fallback) and vercel.json (Vercel),
 # which do the same thing for hosts that don't read this file.
 #
+# Scoped to the app's own routes only (/demo/admin and anything under it) —
+# NOT a "/demo/*" catch-all, which would also match the real static files
+# under /demo/assets/ and /demo/images/ and serve index.html's HTML in place
+# of them (breaking the JS bundle with a MIME-type error).
+#
 # The destination is "/demo/" (a directory), not "/demo/index.html" directly:
 # Cloudflare auto-strips a trailing "/index.html" off URLs, and a rule whose
 # destination it would strip right back down to something matching its own
 # glob is rejected at deploy time as a false "infinite loop".
-/demo/*  /demo/  200
+/demo/admin    /demo/  200
+/demo/admin/*  /demo/  200
